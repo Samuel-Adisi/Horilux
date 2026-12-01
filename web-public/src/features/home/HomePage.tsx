@@ -21,19 +21,11 @@ export default function HomePage() {
   });
   const featured = propertiesPage?.results;
 
-  const shuffle = <T,>(list: T[]): T[] => {
-    const arr = [...list];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  };
   const desktopGrid = useMemo(() => {
     const all = propertiesPage?.results || [];
-    return shuffle(all.length >= 2 ? all.slice(2) : all).slice(0, 12);
+    return (all.length >= 2 ? all.slice(2) : all).slice(0, 6);
   }, [propertiesPage]);
-  const mobileGrid = useMemo(() => shuffle(propertiesPage?.results || []).slice(0, 12), [propertiesPage]);
+  const mobileGrid = useMemo(() => (propertiesPage?.results || []).slice(0, 8), [propertiesPage]);
   const totalProperties = (propertiesPage as unknown as { count?: number } | undefined)?.count ?? propertiesPage?.results?.length ?? 0;
   const mobileShown = mobileGrid.length;
   const desktopShown = ((propertiesPage?.results?.length ?? 0) >= 2 ? 2 : 0) + desktopGrid.length;
